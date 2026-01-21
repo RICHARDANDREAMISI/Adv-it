@@ -51,7 +51,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (!isset($first_name_error) && !isset($last_name_error) && !isset($date_of_birth_error) && !isset($gender_error) && !isset($email_error) && !isset($phone_number_error)) {
         $sql = "INSERT INTO students (first_name, last_name, date_of_birth, gender, email, phone_number) VALUES ('$first_name', '$last_name', '$date_of_birth', '$gender', '$email', '$phone_number')";
         if ($conn->query($sql) === TRUE) {
-            echo "New record created successfully";
+            header('Location: ../index.php');
+            exit;
         } else {
             echo "Error: " . $sql . "<br>" . $conn->error;
         }

@@ -79,8 +79,10 @@
             $stmt = $conn->prepare($sql);
             $stmt->bind_param("ssssssi", $first_name, $last_name, $date_of_birth, $gender, $email, $phone_number, $student_id);
 
+
             if ($stmt->execute()) {
-                echo "<p>Student updated successfully.</p>";
+                header('Location: ../index.php');
+                exit;
             } else {
                 echo "<p>Error updating student: " . $conn->error . "</p>";
             }

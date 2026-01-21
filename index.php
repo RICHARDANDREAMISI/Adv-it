@@ -9,14 +9,7 @@
 <body>
     <?php include 'header.php'; ?>
     <h1>Advanced IT student list</h1>
-    <?php
-    include 'db.php';
-
-    $sql = "SELECT * FROM students";
-    $result = $conn->query($sql);
-
-    foreach ($result as $row) {
-        echo "<div class='student-card'>
+    <div class='student-card'>
                 <table>
                     <head>
                         <tr>
@@ -30,26 +23,37 @@
                             <th>Actions</th>
                         </tr>
                     </head>
-                    <tbody>
-                        <tr>
-                            <td>" . $row['student_id'] . "</td>
-                            <td>" . $row['first_name'] . "</td>
-                            <td>" . $row['last_name'] . "</td>
-                            <td>" . $row['date_of_birth'] . "</td>
-                            <td>" . $row['gender'] . "</td>
-                            <td>" . $row['email'] . "</td>
-                            <td>" . $row['phone_number'] . "</td>
-                            <td>
-                                <a href='crud/update.php?student_id=" . $row['student_id'] . "'>Update</a> |
-                                <a href='crud/delete.php?student_id=" . $row['student_id'] . "'>Delete</a>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-              </div>";
-    }
-    $conn->close();
+                    <body>
+                        <?php
+                        include 'db.php';
+
+                        $sql = "SELECT * FROM students";
+                        $result = $conn->query($sql);
+
+                        if ($result->num_rows > 0) {
+                            while ($row = $result->fetch_assoc()) {
+                                echo "<tr>";
+                                echo "<td>" . $row['student_id'] . "</td>";
+                                echo "<td>" . $row['first_name'] . "</td>";
+                                echo "<td>" . $row['last_name'] . "</td>";
+                                echo "<td>" . $row['date_of_birth'] . "</td>";
+                                echo "<td>" . $row['gender'] . "</td>";
+                                echo "<td>" . $row['email'] . "</td>";
+                                echo "<td>" . $row['phone_number'] . "</td>";
+                                echo "<td>
+                                        <a href='crud/update.php?student_id=" . $row['student_id'] . "'><button>Update</button></a> |
+                                        <a href='crud/delete.php?student_id=" . $row['student_id'] . "'><button>Delete</button></a>
+                                      </td>";
+                                echo "</tr>";
+                            }
+                        } else {
+                            echo "<tr><td colspan='8'>No students found.</td></tr>";
+                        }
+                        $conn->close();
     ?>
-    <?php include 'footer.php'; ?>
+                    </body>
+                </table>
+            </div>
+            <?php include 'footer.php'; ?>
 </body>
 </html>
