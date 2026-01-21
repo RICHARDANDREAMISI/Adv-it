@@ -12,23 +12,25 @@
     <?php
     include '../db.php';
 
-    if (isset($_GET['student_id'])) {
-        $student_id = $_GET['student_id'];
-
-        $sql = "DELETE FROM students WHERE student_id = ?";
-        $stmt = $conn->prepare($sql);
-        $stmt->bind_param("i", $student_id);
-
-        if ($stmt->execute()) {
-            echo "<p>Student deleted successfully.</p>";
-        } else {
-            echo "<p>Error deleting student: " . $conn->error . "</p>";
-        }
-
-        $stmt->close();
+    if (empty($_GET['student_id'])) {
+        header('Location: ../index.php');
+        exit;
     }
 
-    $conn->close();
+    $student_id = $_GET['student_id'];
+
+    $sql = "DELETE FROM students WHERE student_id = ?";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("i", $student_id);
+
+    if ($stmt->execute()) {
+        header('Location: ../index.php');
+        exit;
+    } else {
+        echo "<p>Error deleting student: " . $conn->error . "</p>";
+    }
+
+    $stmt->close();
     ?>
     <?php include '../footer.php'; ?>
 </body>
